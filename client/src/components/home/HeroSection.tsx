@@ -48,7 +48,7 @@ const HeroSection = () => {
             duration: prefersReducedMotion ? 0 : 0.55,
             delay: prefersReducedMotion ? 0 : 0.08,
           }}
-          className="mt-7 max-w-4xl text-4xl font-extralight leading-[1.08] tracking-[-0.045em] text-[#18221a] sm:text-6xl md:text-7xl"
+          className="mt-7 max-w-4xl text-4xl font-extralight leading-normal tracking-[-0.045em] text-[#18221a] sm:text-6xl md:text-7xl"
         >
           Bring the whole class
           <br className="hidden sm:block" /> into{" "}
@@ -60,24 +60,13 @@ const HeroSection = () => {
             }
             animate={{ opacity: 1, y: 0, clipPath: "inset(0 0% 0 0)" }}
             transition={{
-              duration: prefersReducedMotion ? 0 : 0.8,
-              delay: prefersReducedMotion ? 0 : 0.36,
+              duration: prefersReducedMotion ? 0 : 1.5,
+              delay: prefersReducedMotion ? 0 : 0.8,
               ease: [0.22, 1, 0.36, 1],
             }}
             className="relative inline-block font-serif font-normal italic tracking-[-0.055em] text-[#62C377]"
           >
             sync.
-            <motion.span
-              aria-hidden="true"
-              initial={prefersReducedMotion ? false : { scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{
-                duration: prefersReducedMotion ? 0 : 0.55,
-                delay: prefersReducedMotion ? 0 : 0.92,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="absolute -bottom-1 left-1 right-0 h-[2px] origin-left rounded-full bg-[#62C377]/55 sm:-bottom-2 sm:h-[3px]"
-            />
           </motion.span>
         </motion.h1>
 
