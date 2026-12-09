@@ -9,6 +9,7 @@ import { getASingleClassroom } from "@/services/Classroom";
 import { IJwtDecodedUser } from "@/types/user";
 import CreateAssignment from "@/components/classroom/classroomDetails/create-assignment/CreateAssignment";
 import { Suspense } from "react";
+import LoadingSpinner from "@/components/shared/LoadingSpinner";
 
 const ClassroomDetailPage = async ({
   params,
@@ -56,7 +57,16 @@ const ClassroomDetailPage = async ({
           {user?.role === "faculty" && (
             <CreateAssignment classroomId={classroomId} />
           )}
-          <Suspense fallback={<p>Loading Contents...</p>}>
+          <Suspense
+            fallback={
+              <LoadingSpinner
+                label="Loading classroom materials"
+                showLabel
+                className="my-12 min-h-56 rounded-2xl bg-[#f7faf7]"
+                loaderClassName="size-12"
+              />
+            }
+          >
             <ContentContainer
               currentUser={user as IJwtDecodedUser}
               classroomId={classroomId}

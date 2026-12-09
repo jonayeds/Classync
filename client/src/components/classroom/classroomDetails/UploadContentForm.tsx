@@ -30,7 +30,7 @@ const UploadContentForm = ({ classroomId }: { classroomId: string }) => {
     const { fileUrls } = await uploadContentToDropbox(files);
     data.contentFiles = fileUrls;
     data.classroom = classroomId;
-    if (files.length>0 && data.contentFiles?.length === 0) {
+    if (files.length > 0 && data.contentFiles?.length === 0) {
       toast.error("File was not uploaded to cloud!!");
       return;
     }
@@ -38,7 +38,7 @@ const UploadContentForm = ({ classroomId }: { classroomId: string }) => {
     if (result?.success) {
       toast.success(result?.message);
       setFiles([]);
-      setLinks([]); 
+      setLinks([]);
       form.reset();
     } else {
       toast.error(result?.message);
@@ -110,10 +110,12 @@ const UploadContentForm = ({ classroomId }: { classroomId: string }) => {
                 </div>
                 <span className="hover:underline  truncate">{file?.name}</span>
                 <span className="text-gray-600 opacity-80 truncate">
-                  {file.type === "application/pdf" ||file.type === "image/jpeg"
+                  {file.type === "application/pdf" || file.type === "image/jpeg"
                     ? file?.type.split("/")[file.type.split("/").length - 1]
-                    : file?.type.split(".")[file.type.split(".").length - 1]}
-                  {" "}File
+                    : file?.type.split(".")[
+                        file.type.split(".").length - 1
+                      ]}{" "}
+                  File
                 </span>
               </div>
             ))}
@@ -160,7 +162,7 @@ const UploadContentForm = ({ classroomId }: { classroomId: string }) => {
                   (links.length < 1 && files.length < 1) ||
                   links.length + files.length > 10
                 }
-                className="rounded-lg  mt-4 from-[#58c38c] hover:to-[#58c38c] hover:from-[#4EAB60] bg-gradient-to-b   transition  to-[#4EAB60]  duration-700  text-white "
+                className="rounded-lg  mt-4 from-[#58c38c] hover:to-[#58c38c] hover:from-[#4EAB60] bg-linear-to-b   transition  to-[#4EAB60]  duration-700  text-white "
               >
                 Upload
               </Button>
