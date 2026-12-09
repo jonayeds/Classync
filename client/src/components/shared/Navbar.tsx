@@ -110,7 +110,7 @@ const Navbar = () => {
   if (isLoading) {
     return (
       <header className="px-3 pt-3 sm:px-5 sm:pt-4">
-        <div className="mx-auto grid h-[66px] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center rounded-full border border-[#edf0ec] bg-white px-4 shadow-[0_8px_30px_rgba(27,48,30,0.04)] sm:px-7">
+        <div className="mx-auto grid h-16.5 max-w-360 grid-cols-[1fr_auto_1fr] items-center rounded-full border border-[#edf0ec] bg-white px-4 shadow-[0_8px_30px_rgba(27,48,30,0.04)] sm:px-7">
           <Skeleton className="hidden h-4 w-48 rounded-full lg:block" />
           <Skeleton className="size-9 rounded-full" />
           <Skeleton className="h-9 w-24 justify-self-end rounded-full" />
@@ -121,7 +121,7 @@ const Navbar = () => {
 
   return (
     <header className="sticky top-0 z-50 bg-white/75 px-3 pt-3 backdrop-blur-md sm:px-5 sm:pt-4">
-      <div className="mx-auto grid h-[66px] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center rounded-full border border-[#edf0ec] bg-white/95 px-3 shadow-[0_8px_30px_rgba(27,48,30,0.04)] backdrop-blur sm:px-7">
+      <div className="mx-auto grid h-16.5 max-w-360 grid-cols-[1fr_auto_1fr] items-center rounded-full border border-[#edf0ec] bg-white/95 px-3 shadow-[0_8px_30px_rgba(27,48,30,0.04)] backdrop-blur sm:px-7">
         <div className="flex min-w-0 items-center">
           <div className="lg:hidden">
             <MobileNavigation
@@ -164,7 +164,7 @@ const Navbar = () => {
                 {item.active ? (
                   <motion.span
                     layoutId="navbar-active-indicator"
-                    className="absolute inset-x-0 -bottom-1 h-[2px] rounded-full bg-[#62C377]"
+                    className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-[#62C377]"
                     transition={{
                       type: "spring",
                       stiffness: 420,
@@ -172,7 +172,7 @@ const Navbar = () => {
                     }}
                   />
                 ) : (
-                  <span className="absolute inset-x-0 -bottom-1 h-[2px] origin-left scale-x-0 rounded-full bg-[#62C377] transition-transform duration-300 ease-out group-hover:scale-x-100" />
+                  <span className="absolute inset-x-0 -bottom-1 h-0.5 origin-left scale-x-0 rounded-full bg-[#62C377] transition-transform duration-300 ease-out group-hover:scale-x-100" />
                 )}
               </Link>
             ))}
@@ -234,7 +234,7 @@ const Navbar = () => {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   transition={{ duration: 0.2, ease: "easeOut" }}
                 >
-                  <div className="flex items-center gap-3 rounded-[16px] bg-[#f4f8f4] p-3">
+                  <div className="flex items-center gap-3 rounded-2xl bg-[#f4f8f4] p-3">
                     <Avatar className="size-11 border border-white shadow-sm">
                       <AvatarImage src={user.profileImage} />
                       <AvatarFallback className="bg-[#e2f0e4] font-semibold text-[#426c49]">
@@ -249,7 +249,7 @@ const Navbar = () => {
                         {user.email}
                       </p>
                     </div>
-                    <span className="rounded-full border border-[#dce9de] bg-white px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.1em] text-[#527258]">
+                    <span className="rounded-full border border-[#dce9de] bg-white px-2 py-1 text-[9px] font-semibold uppercase tracking-widest text-[#527258]">
                       {user.role}
                     </span>
                   </div>
@@ -334,7 +334,7 @@ const Navbar = () => {
               </Link>
               <Link
                 href="/register"
-                className="inline-flex min-h-9 items-center justify-center rounded-full bg-[#62C377] px-3 text-[9px] font-semibold tracking-[0.1em] text-white transition-colors hover:bg-[#4eab60] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4eab60] sm:px-5 sm:text-[10px]"
+                className="inline-flex min-h-9 items-center justify-center rounded-full bg-[#62C377] px-3 text-[9px] font-semibold tracking-widest text-white transition-colors hover:bg-[#4eab60] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4eab60] sm:px-5 sm:text-[10px]"
               >
                 GET STARTED
               </Link>
