@@ -13,7 +13,7 @@ const HeroSection = () => {
     <section className="relative isolate overflow-hidden bg-white px-4 pb-14 pt-12 sm:px-8 sm:pt-16 md:pb-20 md:pt-20">
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[23rem] -z-10 h-[34rem] w-[min(120vw,100rem)] -translate-x-1/2"
+        className="pointer-events-none absolute left-1/2 top-92 -z-10 h-136 w-[min(120vw,100rem)] -translate-x-1/2"
         style={{
           backgroundImage:
             "radial-gradient(ellipse 70% 60% at 50% 46%, rgba(98, 195, 119, 0.24) 0%, rgba(98, 195, 119, 0.12) 40%, rgba(98, 195, 119, 0) 76%)",
@@ -48,7 +48,7 @@ const HeroSection = () => {
             duration: prefersReducedMotion ? 0 : 0.55,
             delay: prefersReducedMotion ? 0 : 0.08,
           }}
-          className="mt-7 max-w-4xl text-4xl font-extralight leading-normal tracking-[-0.045em] text-[#18221a] sm:text-6xl md:text-7xl"
+          className="mt-7 max-w-4xl text-4xl font-extralight leading-tight tracking-[-0.045em] text-[#18221a] sm:text-6xl md:text-7xl"
         >
           Bring the whole class
           <br className="hidden sm:block" /> into{" "}
@@ -61,7 +61,7 @@ const HeroSection = () => {
             animate={{ opacity: 1, y: 0, clipPath: "inset(0 0% 0 0)" }}
             transition={{
               duration: prefersReducedMotion ? 0 : 1.5,
-              delay: prefersReducedMotion ? 0 : 0.8,
+              delay: prefersReducedMotion ? 0 : 0.6,
               ease: [0.22, 1, 0.36, 1],
             }}
             className="relative inline-block font-serif font-normal italic tracking-[-0.055em] text-[#62C377]"
@@ -120,12 +120,13 @@ const HeroSection = () => {
         className="relative mx-auto mt-24 max-w-6xl sm:mt-32 md:mt-40"
       >
         <div className="relative rounded-2xl border border-[#dfe9e1] bg-white/90 p-1.5 shadow-[0_28px_90px_-42px_rgba(98,195,119,0.8)] sm:rounded-[28px] sm:p-3">
-          <div className="aspect-[16/9] overflow-hidden rounded-xl bg-[#f3f8f4] sm:rounded-[20px]">
+          <div className="aspect-video overflow-hidden rounded-xl bg-[#f3f8f4] sm:rounded-[20px]">
             <Image
               src={dashboard}
               alt="Classync dashboard showing a weekly class routine"
               priority
               sizes="(max-width: 1280px) 100vw, 1152px"
+              draggable={false}
               className="h-full w-full object-cover object-[center_88%]"
             />
           </div>

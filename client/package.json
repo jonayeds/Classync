@@ -26,6 +26,7 @@
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
     "dropbox": "^10.34.0",
+    "framer-motion": "^15.0.2",
     "gsap": "^3.12.7",
     "html5-qrcode": "^2.3.8",
     "jwt-decode": "^4.0.0",
