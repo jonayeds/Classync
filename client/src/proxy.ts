@@ -11,6 +11,7 @@ const privateRoutes = {
     "/student/dashboard/attendance",
     "/student/dashboard/manage-classes",
     "/student/dashboard/chats",
+    "/profile",
   ],
   faculty: [
     "/create-classroom",
@@ -21,6 +22,7 @@ const privateRoutes = {
     "/faculty/dashboard/manage-students",
     "/faculty/dashboard/chat-requests",
     "/faculty/dashboard/chats",
+    "/profile",
   ],
 };
 const authRoutes = ["/login", "/register"];
@@ -31,16 +33,16 @@ export const proxy = async (request: NextRequest) => {
 
   const match = pathname.match(/^\/my-classes\/([^/]+)$/);
   const isQRCodeGenerator = pathname.match(
-    /^\/my-classes\/([a-fA-F0-9]+)\/attendance-qr-code$/
+    /^\/my-classes\/([a-fA-F0-9]+)\/attendance-qr-code$/,
   );
   if (isQRCodeGenerator && user?.role === "faculty") {
     return NextResponse.next();
   }
   const isAssignment = pathname.match(
-    /^\/my-classes\/([a-fA-F0-9]+)\/assignment\/([a-fA-F0-9]+)$/
+    /^\/my-classes\/([a-fA-F0-9]+)\/assignment\/([a-fA-F0-9]+)$/,
   );
   const isCreateAssignment = pathname.match(
-    /^\/my-classes\/([a-fA-F0-9]+)\/create-assignment$/
+    /^\/my-classes\/([a-fA-F0-9]+)\/create-assignment$/,
   );
   if (isCreateAssignment && user?.role === "faculty") {
     return NextResponse.next();
@@ -56,7 +58,7 @@ export const proxy = async (request: NextRequest) => {
   }
   if (!user) {
     return NextResponse.redirect(
-      new URL(`/login?redirectPath=${pathname}`, request.url)
+      new URL(`/login?redirectPath=${pathname}`, request.url),
     );
   } else if (
     !privateRoutes[user?.role as keyof typeof privateRoutes]?.includes(pathname)
