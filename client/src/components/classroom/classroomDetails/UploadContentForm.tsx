@@ -11,46 +11,51 @@ import {
   FormLabel,
 } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  uploadClassroomContent,
-  uploadContentToDropbox,
-} from "@/services/Content/contentUpload";
-import { Loader2, X } from "lucide-react";
+import { useContentUpload } from "@/context/ContentUploadContext";
+import { uploadClassroomContent } from "@/services/Content/contentActions";
+import { uploadContentToDropbox } from "@/services/Content/contentUpload";
+import { X } from "lucide-react";
 import { useState } from "react";
 import { FieldValues, SubmitHandler, useForm } from "react-hook-form";
-import { toast } from "sonner";
 
 const UploadContentForm = ({ classroomId }: { classroomId: string }) => {
   const [files, setFiles] = useState<File[]>([]);
   const [links, setLinks] = useState<string[]>([]);
-  const [loading, setLoading] = useState<boolean>(false);
+  const { startUpload, status } = useContentUpload();
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
-    data.contentLinks = links;
-    setLoading(true);
-    const { fileUrls } = await uploadContentToDropbox(files);
-    data.contentFiles = fileUrls;
-    data.classroom = classroomId;
-    if (files.length > 0 && data.contentFiles?.length === 0) {
-      toast.error("File was not uploaded to cloud!!");
-      return;
-    }
-    const result = await uploadClassroomContent(data);
-    if (result?.success) {
-      toast.success(result?.message);
+    const selectedFiles = [...files];
+    const payload = {
+      ...data,
+      contentLinks: [...links],
+      classroom: classroomId,
+    };
+
+    startUpload(async (reportProgress) => {
+      const { fileUrls } = await uploadContentToDropbox(
+        selectedFiles,
+        reportProgress,
+      );
+      if (selectedFiles.length > 0 && fileUrls.length !== selectedFiles.length) {
+        throw new Error("One or more files could not be uploaded to Dropbox.");
+      }
+
+      reportProgress(100, "Creating content...");
+      const result = await uploadClassroomContent({
+        ...payload,
+        contentFiles: fileUrls,
+      });
+      if (!result?.success) {
+        throw new Error(result?.message || "Could not create the content.");
+      }
+
       setFiles([]);
       setLinks([]);
       form.reset();
-    } else {
-      toast.error(result?.message);
-    }
-    setLoading(false);
+      return result.message || "Your content was created.";
+    });
   };
   const form = useForm();
-  return loading ? (
-    <div className="flex justify-center items-center h-screen">
-      <Loader2 className="w-10 h-10 animate-spin" />
-    </div>
-  ) : (
+  return (
     <div className="bg-white shadow-none border border-gray-100  py-4  px-8 rounded-2xl  duration-500">
       <h1 className="font-serif uppercase text-2xl text-center  text-[#4EAB60]">
         Upload Content
@@ -159,6 +164,7 @@ const UploadContentForm = ({ classroomId }: { classroomId: string }) => {
               <Button
                 type="submit"
                 disabled={
+                  status === "uploading" ||
                   (links.length < 1 && files.length < 1) ||
                   links.length + files.length > 10
                 }
